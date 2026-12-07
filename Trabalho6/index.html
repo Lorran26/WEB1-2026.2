@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Byte Burger — Registro de Pedidos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="pagina">
+    <header class="cabecalho">
+      <p class="marca">BYTE <span>BURGER</span></p>
+      <h1>Registro de pedidos</h1>
+      <p class="subtitulo">Sistema de atendimento do balcão</p>
+    </header>
+
+    <div class="conteudo">
+      <section class="painel painel-formulario" aria-labelledby="titulo-formulario">
+        <div class="titulo-painel">
+          <span class="numero-secao">01</span>
+          <div>
+            <h2 id="titulo-formulario">Novo pedido</h2>
+            <p>Preencha os dados do cliente e do lanche.</p>
+          </div>
+        </div>
+
+        <form id="form-pedido" novalidate>
+          <div class="campo">
+            <label for="nome">Nome do cliente <span class="obrigatorio">*</span></label>
+            <input type="text" id="nome" name="nome" placeholder="Ex.: João Silva">
+          </div>
+
+          <div class="campo">
+            <label for="telefone">Telefone</label>
+            <input type="tel" id="telefone" name="telefone" placeholder="(00) 00000-0000">
+          </div>
+
+          <div class="campo">
+            <label for="lanche">Lanche <span class="obrigatorio">*</span></label>
+            <select id="lanche" name="lanche">
+              <option value="" data-preco="0">Selecione um lanche...</option>
+              <option value="Byte Burger" data-preco="25">Byte Burger — R$ 25,00</option>
+              <option value="Cheese Bacon" data-preco="30">Cheese Bacon — R$ 30,00</option>
+              <option value="Veggie" data-preco="22">Veggie — R$ 22,00</option>
+              <option value="Chicken Crispy" data-preco="27">Chicken Crispy — R$ 27,00</option>
+            </select>
+          </div>
+
+          <fieldset class="campo grupo-opcoes">
+            <legend>Tamanho <span class="obrigatorio">*</span></legend>
+            <label class="opcao"><input type="radio" name="tamanho" value="P" data-preco="0"> P <small>+ R$ 0</small></label>
+            <label class="opcao"><input type="radio" name="tamanho" value="M" data-preco="3"> M <small>+ R$ 3</small></label>
+            <label class="opcao"><input type="radio" name="tamanho" value="G" data-preco="6"> G <small>+ R$ 6</small></label>
+          </fieldset>
+
+          <div class="campo">
+            <label for="quantidade">Quantidade</label>
+            <input type="number" id="quantidade" name="quantidade" min="1" max="10" value="1">
+            <small class="ajuda">Escolha de 1 a 10 unidades.</small>
+          </div>
+
+          <fieldset class="campo grupo-adicionais">
+            <legend>Adicionais</legend>
+            <div class="opcoes-adicionais">
+              <label class="opcao"><input type="checkbox" name="adicional" value="Bacon" data-preco="4"> Bacon <small>+ R$ 4</small></label>
+              <label class="opcao"><input type="checkbox" name="adicional" value="Queijo extra" data-preco="3"> Queijo extra <small>+ R$ 3</small></label>
+              <label class="opcao"><input type="checkbox" name="adicional" value="Ovo" data-preco="2"> Ovo <small>+ R$ 2</small></label>
+              <label class="opcao"><input type="checkbox" name="adicional" value="Cheddar" data-preco="3"> Cheddar <small>+ R$ 3</small></label>
+              <label class="opcao"><input type="checkbox" name="adicional" value="Cebola caramelizada" data-preco="3"> Cebola caramelizada <small>+ R$ 3</small></label>
+            </div>
+          </fieldset>
+
+          <div class="campo campo-pimenta">
+            <div class="label-com-valor">
+              <label for="pimenta">Nível de pimenta</label>
+              <output id="valor-pimenta" for="pimenta">0</output>
+            </div>
+            <input type="range" id="pimenta" name="pimenta" min="0" max="5" value="0">
+            <div class="escala"><span>Suave</span><span>Forte</span></div>
+          </div>
+
+          <fieldset class="campo grupo-opcoes">
+            <legend>Entrega <span class="obrigatorio">*</span></legend>
+            <label class="opcao"><input type="radio" name="entrega" value="Retirada no balcão"> Retirada no balcão</label>
+            <label class="opcao"><input type="radio" name="entrega" value="Delivery"> Delivery</label>
+          </fieldset>
+
+          <div class="campo campo-horario">
+            <label for="horario">Horário <span class="obrigatorio">*</span></label>
+            <input type="time" id="horario" name="horario">
+          </div>
+
+          <div class="campo">
+            <label for="observacoes">Observações</label>
+            <textarea id="observacoes" name="observacoes" rows="3" placeholder="Ex.: sem cebola, molho à parte..."></textarea>
+          </div>
+
+          <div id="mensagens" class="mensagens" aria-live="polite"></div>
+
+          <div class="acoes-formulario">
+            <button type="submit" id="btn-adicionar" class="btn btn-principal">＋ Adicionar pedido</button>
+            <button type="reset" id="btn-limpar" class="btn btn-secundario">Limpar</button>
+          </div>
+          <p class="nota-obrigatorios"><span class="obrigatorio">*</span> Campos obrigatórios</p>
+        </form>
+      </section>
+
+      <section class="painel painel-pedidos" aria-labelledby="titulo-pedidos">
+        <div class="titulo-painel">
+          <span class="numero-secao">02</span>
+          <div>
+            <h2 id="titulo-pedidos">Pedidos</h2>
+            <p id="contador" aria-live="polite">Nenhum pedido registrado</p>
+          </div>
+        </div>
+
+        <div id="lista-pedidos" class="lista-pedidos">
+          <div class="estado-vazio">
+            <span class="icone-vazio">☷</span>
+            <p>Seus pedidos aparecerão aqui.</p>
+            <small>Adicione o primeiro pedido pelo formulário.</small>
+          </div>
+        </div>
+
+        <div class="resumo-geral">
+          <span>Total geral</span>
+          <strong id="total-geral">R$ 0,00</strong>
+        </div>
+      </section>
+    </div>
+
+    <footer>BYTE BURGER <span>•</span> Este conteúdo teve auxílio de Inteligência Artificial ChatGPT.
+  </footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
